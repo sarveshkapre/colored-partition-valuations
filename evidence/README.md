@@ -19,7 +19,12 @@ The Lean build log retains 61 compiler/linter warnings, including old theorem na
 
 ## Hosted verification
 
-On 28 November 2026, Palomar’s full mechanical preflight passed for six theorem statements on a standard GitHub-hosted runner. Comparator checked the statements against a challenge that imports Mathlib. The independent con-ron kernel accepted 18,839 declarations in verified mode. The mechanical report lists no errors or warnings. Its SHA-256 is `64cc1ab1507816c802c3359aa7639321a4539142d499ca5607fbd5a97f534951`. [Proof snapshot](https://github.com/sarveshkapre/colored-partition-valuations/tree/9816efc09456c1509a23c3d6b5f33614a143c949) · [Workflow and report](https://github.com/sarveshkapre/colored-partition-valuations/actions/runs/46131666077)
+On 28 November 2026, Palomar verified six theorem statements against a challenge that imports Mathlib. The independent con-ron kernel accepted 18,839 declarations in verified mode. Both the registry-operated verification and the earlier repository preflight used the same [proof snapshot](https://github.com/sarveshkapre/colored-partition-valuations/tree/9816efc09456c1509a23c3d6b5f33614a143c949). Both mechanical reports passed with zero warnings or errors.
+
+| Mechanical report | SHA-256 of the report JSON |
+|---|---|
+| [Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46167900217) | `7f8e6f4981a1a3d5ea5cebfc8373707fd9a963426412e122618050319ada6578` |
+| [Repository preflight](https://github.com/sarveshkapre/colored-partition-valuations/actions/runs/46131666077) | `64cc1ab1507816c802c3359aa7639321a4539142d499ca5607fbd5a97f534951` |
 
 ## Reproduction details
 
