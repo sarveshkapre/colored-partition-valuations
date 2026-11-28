@@ -1,0 +1,43 @@
+Local verification of the preprint candidate. Elapsed times use a monotonic clock.
+CPU seconds sum the user and system times for each child process and its waited-for children.
+Each command ran separately. Times include process startup. These are verification runs.
+
+python3 -B checks/verify_6_5.py
+Elapsed 0.03 s, CPU 0.03 s, exit status 0
+Block residues verified, including u_1023(n_26) >= 20
+Twelve finite-difference exponents and the exact value u_1023(34) = 13
+
+python3 -B checks/verify_6_6.py
+Elapsed 0.30 s, CPU 0.30 s, exit status 0
+32 seed count residues agree with the Lean certificate
+8,192 section checks against direct partitions and valuation tests
+2,304 prime-power valuation checks
+m=6, 2^8 witness n=240, 2^40 witness n=575059824880
+m=14, 2^8 witness n=60, 2^40 witness n=270555325820
+m=22, 2^8 witness n=176, 2^40 witness n=665790427056
+m=30, 2^8 witness n=44, 2^40 witness n=16006174572
+m=254, 2^8 witness n=12, 2^40 witness n=192284536332
+m=262, 2^8 witness n=240, 2^40 witness n=1057186983152
+m=270, 2^8 witness n=60, 2^40 witness n=4852232316
+
+python3 -B checks/certificates.py
+Elapsed 0.11 s, CPU 0.11 s, exit status 0
+All stored certificate fields reproduced.
+
+python3 -B checks/log_derivative.py
+Elapsed 0.07 s, CPU 0.06 s, exit status 0
+Integer logarithmic derivative reproduced both full binary counterexample counts.
+Seven independently reconstructed products agreed through index 160.
+Ten signed base-four parameter samples checked through index 128.
+
+python3 -B tools/term_certificate.py
+Elapsed 17.55 s, CPU 17.59 s, exit status 0
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 20141 declarations with no errors
+The independent kernel accepted the supplied proof-term certificate.
+

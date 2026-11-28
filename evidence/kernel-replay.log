@@ -1,0 +1,52 @@
+leanchecker PartitionSeries
+replaying PartitionSeries
+leanchecker BaseFourSeries
+replaying BaseFourSeries
+leanchecker BaseFourDigits
+replaying BaseFourDigits
+leanchecker BaseFourLift
+replaying BaseFourLift
+leanchecker BaseFourReflect
+replaying BaseFourReflect
+leanchecker OddPartSections
+replaying OddPartSections
+leanchecker OddPartReflect
+replaying OddPartReflect
+leanchecker OddPartCertificates
+replaying OddPartCertificates
+leanchecker OddPartLifting
+replaying OddPartLifting
+leanchecker OddPartProjection
+replaying OddPartProjection
+leanchecker UlasZmijaConjecture65
+replaying UlasZmijaConjecture65
+leanchecker BaseFourUnbounded
+replaying BaseFourUnbounded
+leanchecker BaseFourBoundedChecks
+replaying BaseFourBoundedChecks
+leanchecker BaseFourPowers
+replaying BaseFourPowers
+leanchecker BaseFourInverse
+replaying BaseFourInverse
+leanchecker BaseFourClasses
+replaying BaseFourClasses
+leanchecker BaseFourAutomatic
+replaying BaseFourAutomatic
+leanchecker BaseFourProduct
+replaying BaseFourProduct
+leanchecker UlasZmijaConjecture66
+replaying UlasZmijaConjecture66
+leanchecker ReviewBridge
+replaying ReviewBridge
+leanchecker AuditAxioms
+replaying AuditAxioms
+Lean replay passed for 21 modules.
+Exporting 24 declarations and their proof dependencies for Nanoda.
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 20141 declarations with no errors
+Independent Nanoda replay passed.

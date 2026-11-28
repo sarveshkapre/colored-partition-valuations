@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Odd parts of binary partitions and valuations of four-ary partitions},pdfauthor={Sarvesh Kapre},pdfsubject={Colored partitions and two-adic valuations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\ph}{\varphi_4}
+\newcommand{\Sfour}{S_{4,m}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\sbin}{s_2}
+\DeclareMathOperator{\ev}{ev}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.4em}
+\title{Odd parts of binary partitions and valuations of four-ary partitions}
+\author{Sarvesh Kapre\\[2pt]
+  \normalsize Independent Researcher\\
+  \small\href{https://sarveshkapre.com}{sarveshkapre.com}
+  \quad\textbar\quad
+  \href{https://orcid.org/0009-0002-9326-9895}{\small ORCID 0009-0002-9326-9895}}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ulas and \.Zmija conjectured that removing the power of two from certain colored binary partition counts leaves an odd part whose difference from one has bounded two-adic valuation. At the fixed parameter \(1023\) we prove that every valuation at least twelve occurs infinitely often. The witnesses lie on a single family of indices obtained by repeating three binary digits. A polynomial section operator and an integer induction on the precision give exact valuations along this family. For the corresponding four-ary partition counts we determine which positive color parameters give unbounded base-four valuations. They are precisely the parameters congruent to six modulo eight. In every other class we give an exact two-adic valuation formula and a finite automaton. These results disprove Conjecture 6.5 and establish the six assertions of Conjecture 6.6 for positive color parameters, with the valuation formula in part (5) understood at positive indices. We also give an infinite family violating the proposed numerical bound in the binary case and a partial classification for general prime-power bases. The two main results have machine-checked proofs based on the defining generating functions.
+\end{abstract}
+\smallskip\noindent\textbf{Keywords}\quad colored partitions, binary partitions, two-adic valuations, automatic sequences, formal verification\\
+\textbf{Mathematics Subject Classification (2020)}\quad 11P83, 11B85, 05A17
+
+\section{The questions and the results}
+Let \(\N=\{0,1,\ldots\}\). Following Ulas and \.Zmija \cite{UZ}, define
+\begin{equation}\label{product}
+ D_{k,m}(x)=(1-x)^{-m}\prod_{i\ge0}(1-x^{k^i})^{-(k-1)m}
+           =\sum_{n\ge0} S_{k,m}(n)x^n .
+\end{equation}
+Each coefficient stabilizes in the finite products. For \(m>0\) there are \(km\) colors for ones and \((k-1)m\) for every higher power of \(k\). In particular every count is positive. Write \(c_m(n)=S_{2,m}(n)\), \(\odd(a)=a/2^{\vnu(a)}\) for nonzero \(a\), and
+\[
+ u_m(n)=\vnu\big(\odd(c_m(n))-1\big),\qquad
+ \varphi_k(a)=\max\{r:k^r\mid a\}\quad(a\ne0).
+\]
+Use \(+\infty\) at a zero argument in the extended valuation. Thus \(\ph(a)=\lfloor\vnu(a)/2\rfloor\) for \(a\ne0\).
+
+\subsection{Statements in the published notation}
+The following is a mathematical transcription of \cite[pp.~658--659]{UZ}. The supplement contains a facsimile of the original wording. In particular, \(n+1\) in the two recurrence sequences and the coefficient of \(\vnu(2n)\) in part (5) are part of the statements.
+
+\smallskip\noindent\textbf{Conjecture 6.5.}
+For \(k\in\N_{+}\), \(m=2^{2k}-1\), the sequence \((u_m(n))_{n\in\N}\) is bounded. Immediately after the conjecture the authors propose the more precise inequality \(u_{2^{2k}-1}(n)\le 2k\).
+
+\smallskip\noindent\textbf{Conjecture 6.6.} Put \(V_m(n)=\ph(S_{4,m}(n))\).
+\begin{enumerate}
+\item \(m\equiv6\bmod8\) implies that \((V_m(n))_{n\in\N}\) is unbounded.
+\item \(m\not\equiv6\bmod8\) implies that \((V_m(n))_{n\in\N}\) is 4-automatic.
+\item Set \(a_n=V_1(n+1)\). Then \(a_0=a_7=1,\ a_1=a_3=0\), and
+\[
+\begin{gathered}
+a_{4n+2}=a_{4n},\qquad a_{8n+5}=a_{8n+3}=a_{8n+1}=a_{4n+1},\\
+a_{16n+7}=a_{2n},\qquad a_{16n+15}=a_n .
+\end{gathered}
+\]
+\item Set \(b_n=V_2(n+1)\). Then \(b_0=b_1=1,\ b_3=2\), and
+\[
+\begin{gathered}
+ b_{4n+2}=b_{4n+1}=b_{4n},\qquad b_{8n+7}=b_{2n+1},\\
+ b_{16n+11}=b_{16n+3}=b_{8n+3}.
+\end{gathered}
+\]
+\item For \(s\ge2\),
+\[
+\begin{aligned}
+\vnu(S_{4,2^s}(n))&=s+1+(\vnu(2n)\bmod2),\\
+ V_{2^s}(n)&=\lfloor(s+1)/2\rfloor+((s+1)\vnu(2n)\bmod2).
+\end{aligned}
+\]
+\item For \(s\ge3,\ m\in\N\), \(V_{2^s m+2^{s-1}}(n)=V_{2^{s-1}}(n)\).
+\end{enumerate}
+Part (5) requires \(n>0\) for the displayed residue of \(\vnu(2n)\) to be defined. At \(n=0\) the coefficient in \eqref{product} is \(1\). The other assertions include their indicated zero indices. Parts (1) and (2) do not restate the domain of \(m\). We prove them formally for positive color counts and discuss signed exponents separately in Section~\ref{signed}. In 6.5 the constant count at \(n=0\) gives a zero argument to the outer valuation. All counterexamples below have positive index and finite valuation.
+
+\begin{theorem}\label{main65}
+Let \(k_0=0,\ k_{j+1}=8k_j+6\), and \(n_j=34+64k_j\). For every \(v\ge12\) and every \(J\ge0\), there is a \(j\ge J\) such that
+\[
+ \vnu(c_{1023}(n_j))=11,\qquad u_{1023}(n_j)=v.
+\]
+In particular \(m=1023=2^{2\cdot5}-1\) disproves Conjecture 6.5. At \(n=34\) the two valuations are \(11\) and \(13\).
+\end{theorem}
+\begin{theorem}\label{main66}
+Fix \(m>0\). The sequence \(V_m\) is unbounded precisely for \(m\equiv6\bmod8\). For \(n>0\) let \(h=\vnu(n)\). In every bounded class the exact value \(v=\vnu(S_{4,m}(n))\) is as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Condition on \(h\) & \(v\)\\\midrule
+\(4\mid m\) & all & \(\vnu(m)+2-(h\bmod2)\)\\
+\(m\) odd & \(h\equiv0\bmod4\) & \(2\)\\
+ & \(h\equiv1,2\bmod4\) & \(1\)\\
+ & \(h\equiv3\bmod4\) & \(1+\vnu(m+1)\)\\
+\(m\equiv2\bmod8\) & \(h=0\) & \(3\)\\
+ & \(h\) odd & \(2\)\\
+ & \(h>0\) even & \(4\)\\\bottomrule
+\end{tabular}
+\end{center}
+A six-state deterministic automaton with output computes \(V_m\) in each bounded class.
+\end{theorem}
+The first theorem concerns the next nonzero bit of a binary count after its least significant nonzero bit. The latter bit was already determined in \cite[Thm.~2.4]{UZ}. The second theorem gives the base-four dichotomy at arbitrary positive color counts and explains the recurrences at one and two colors. Classical work on ordinary binary partitions \cite{Church,GMU}, uniformly colored prime-ary partitions \cite{UZ19,Zm23}, and \(m\)-ary overpartitions \cite{RS} gives essential comparisons. For instance \(D_{2,1}=\prod_{i\ge0}(1+x^{2^i})/(1-x^{2^i})\) by telescoping, so the binary product here is a power of the binary overpartition series. Sobolewski and Ulas \cite{SU} use odd units modulo eight for uniform colorings with \(2^k-1\) colors. The extra factor for ones in \eqref{product} changes the coefficients, and our fixed-parameter result determines arbitrarily large precisions. The level-dependent coloring of Goulden and Shuldiner \cite{GS} includes the product \eqref{product}, but their factorial coprimality hypothesis fails here at base four and at the binary parameter 1023. Here automaticity is in the finite-automaton sense of \cite{ASbook}. Results for valuations of an analytic function evaluated at the index \cite{Sob} have different hypotheses from those on coefficients of \eqref{product}. Section~\ref{verify} identifies the formal results.
+
+\input{binary}
+\input{four}
+\input{extensions}
+\input{verification}
+\end{document}

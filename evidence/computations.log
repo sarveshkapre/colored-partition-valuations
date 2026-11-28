@@ -1,0 +1,20 @@
+python3 -B checks/verify_6_5.py
+Block residues verified, including u_1023(n_26) >= 20
+Twelve finite-difference exponents and the exact value u_1023(34) = 13
+python3 -B checks/verify_6_6.py
+32 seed count residues agree with the Lean certificate
+8,192 section checks against direct partitions and valuation tests
+2,304 prime-power valuation checks
+m=6, 2^8 witness n=240, 2^40 witness n=575059824880
+m=14, 2^8 witness n=60, 2^40 witness n=270555325820
+m=22, 2^8 witness n=176, 2^40 witness n=665790427056
+m=30, 2^8 witness n=44, 2^40 witness n=16006174572
+m=254, 2^8 witness n=12, 2^40 witness n=192284536332
+m=262, 2^8 witness n=240, 2^40 witness n=1057186983152
+m=270, 2^8 witness n=60, 2^40 witness n=4852232316
+python3 -B checks/certificates.py
+All stored certificate fields reproduced.
+python3 -B checks/log_derivative.py
+Integer logarithmic derivative reproduced both full binary counterexample counts.
+Seven independently reconstructed products agreed through index 160.
+Ten signed base-four parameter samples checked through index 128.

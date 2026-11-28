@@ -1,0 +1,12 @@
+mathlib  fc4f59e577feb1a4956671bc04ac18aaaf8cd842  8765 bundled files
+plausible  054b228ce0ac61d767c6e71ba73a24728f191b72  17 bundled files
+LeanSearchClient  4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9  8 bundled files
+importGraph  8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0  70 bundled files
+proofwidgets  2f0f3520daeac2d9310ff25b7a877a0e5cdaa203  106 bundled files
+aesop  66ff77cf0c4c898799e4b94d14db55f7a02d0c5a  142 bundled files
+Qq  ff055a2fcc835935e0ae607339b455a5f5896b4b  18 bundled files
+batteries  b4b25a3886a16daacaf6615c2eea7170a6e8f458  192 bundled files
+Cli  50810f72af7618bee62fe9800dc26e806c188703  7 bundled files
+9,323 files byte-identical to blobs at the pinned Git revisions.
+Two additional widget traces matched both hashes in the normalization ledger.
+Total 9,325 regular source archive members.

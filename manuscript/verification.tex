@@ -1,0 +1,61 @@
+\section{Formal and computational verification}\label{verify}
+The Lean development starts from the partition coefficients. In base two it proves equality with the truncated colored Euler product whenever \(n<2^h\), where the \(h\) part sizes are \(2^0,\dots,2^{h-1}\). An additional unit-size factor supplies the second set of colors for ones. The analogous base-four result uses \(n<4^h\), \(3m\) colors per part size and \(m\) further colors for ones. Positivity in base four identifies the formal \(\lfloor\vnu(S)/2\rfloor\) with the largest power of four dividing \(S\). The binary witnesses have positive finite outer valuation. An explicit theorem transports them to the convention \(\nu_2(0)=+\infty\) used in the published paper.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical assertion & Lean declaration\\\midrule
+Binary Euler product & \texttt{OddPart.from\_product}\\
+Every exact level in the binary block & \texttt{OddPart.exact\_block\_values}\\
+Finite witnesses, extended valuation & \texttt{Publication.finite\_witnesses}\\
+Negation of boundedness & \texttt{OddPart.conjecture65\_false}\\
+Base-four Euler product & \texttt{BaseFour.S\_from\_Euler\_product}\\
+Divisibility interpretation of \(\ph\) & \texttt{BaseFour.four\_dvd\_iff}\\
+Unboundedness and automaton & \texttt{BaseFour.partOne}, \texttt{BaseFour.automatic}\\
+All six assertions & \texttt{BaseFour.conjecture\_6\_6}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For binary odd parts the formal proof uses Lemmas~\ref{seed65} and~\ref{double}. For the bounded base-four classes the Lean proof supplies a second derivation of the table. It checks finite polynomial section tables for \(m=1,2,3,4,10\) and proves closure under both digit transitions. Lifting \(D_4\) under squaring and multiplication by odd exponents gives the result for \(4\mid m\); congruences between color parameters and the inverse digit product transfer the other rows. In the exceptional class it uses the polynomial coordinate \(2y\). A uniform congruence for its sections reduces entry into the invariant to four residues modulo 32, and an exact lifting lemma handles every further digit. These formal proofs establish the same coefficient statements as the paper proofs.
+
+Theorem~\ref{vary}, the signed-parameter extension, and Theorem~\ref{primepower} beyond the base-four specializations are written proofs. The binary automaton interpretation of the base-four classification in Problem~6.7 is a written corollary of the formal valuation table. The computational supplement provides the complete Lean sources, proof replay commands, pinned dependencies, declaration-level axiom reports, and independent integer calculations. One such calculation forms the finite Euler products, giving \(u_{1023}(34)=13\) and \(u_{1023}(418)=12\). Another uses digit sections and independently compares \(8192\) small base-four coefficients to direct counts. Numerical tests of the written extensions are recorded separately.
+
+\section*{Statements and Declarations}
+\paragraph{AI methodology and author contributions.}
+Sarvesh Kapre directed the investigation and set its verification objectives. OpenAI ChatGPT and OpenAI Codex contributed substantially to mathematical discovery, the construction of counterexamples, proof development, Lean formalization, computational checks, and the preparation of the manuscript. They also assisted with the literature search and the comparison with the published conjectures. Lean checked the two principal results, including their inductions. Nanoda, a separate kernel implementation, replayed the exported terms. The research record in the supplement (\texttt{RESEARCH\_PROCESS.md}) gives the prompts that shaped the proofs, the finite checks that preceded the inductions, and the available timing data. It follows the reporting recommendations of AGMAI~\cite{AGMAI}.
+
+\paragraph{Competing interests.}
+Sarvesh Kapre is employed by OpenAI, which provides ChatGPT and Codex. He conducted this research in a personal capacity.
+
+\paragraph{Computational support.}
+OpenAI Codex and ChatGPT were used for the AI-assisted work. The formal proofs and integer calculations were checked on local computing resources. The available records do not itemize inference usage or cost for this project.
+
+\paragraph{Data and code availability.}
+The accompanying supplement contains the Lean sources, pinned dependencies, exported proof terms, independent integer checks and their certificates. All numerical data are derived from \eqref{product}. The source and verification records are available at \url{https://github.com/sarveshkapre/colored-partition-valuations}.
+
+\begin{thebibliography}{99}
+\bibitem{AGMAI}
+Advisory Group on Mathematics and Artificial Intelligence: Responsible Release of AI-Generated Mathematics (29 September 2026). \url{https://agmai.org/general-sep29/}
+\bibitem{AS}
+Allouche, J.-P., Shallit, J.: The ubiquitous Prouhet--Thue--Morse sequence. In: Ding, C., Helleseth, T., Niederreiter, H. (eds.) \emph{Sequences and Their Applications}, pp.~1--16. Springer (1999). \url{https://doi.org/10.1007/978-1-4471-0551-0_1}
+\bibitem{ASbook}
+Allouche, J.-P., Shallit, J.: \emph{Automatic Sequences: Theory, Applications, Generalizations}. Cambridge University Press (2003). \url{https://doi.org/10.1017/CBO9780511546563}
+\bibitem{Church}
+Churchhouse, R.F.: Congruence properties of the binary partition function. Proc. Cambridge Philos. Soc. \textbf{66}, 371--376 (1969). \url{https://doi.org/10.1017/S0305004100045072}
+\bibitem{GMU}
+Gawron, M., Miska, P., Ulas, M.: Arithmetic properties of coefficients of power series expansion of \(\prod_{n=0}^{\infty}(1-x^{2^n})^t\) (with an Appendix by Andrzej Schinzel). Monatsh. Math. \textbf{185}, 307--360 (2018). \url{https://doi.org/10.1007/s00605-017-1041-2}
+\bibitem{GS}
+Goulden, I.P., Shuldiner, P.: Characterizing the number of coloured \(m\)-ary partitions modulo \(m\), with and without gaps. Discrete Math. \textbf{341}, 1210--1214 (2018). \url{https://doi.org/10.1016/j.disc.2018.01.017}
+\bibitem{RS}
+R{\o}dseth, {\O}.J., Sellers, J.A.: On \(m\)-ary overpartitions. Ann. Comb. \textbf{9}, 345--353 (2005). \url{https://doi.org/10.1007/s00026-005-0262-6}
+\bibitem{Sob}
+Sobolewski, B.: On \(k\)-regularity of sequences of valuations and last non-zero digits. Ramanujan J. \textbf{61}, 1151--1195 (2023). \url{https://doi.org/10.1007/s11139-023-00710-8}
+\bibitem{SU}
+Sobolewski, B., Ulas, M.: Values of binary partition function represented by a sum of three squares. Results Math. \textbf{78}, 188 (2023). \url{https://doi.org/10.1007/s00025-023-01966-8}
+\bibitem{UZ19}
+Ulas, M., \.Zmija, B.: On \(p\)-adic valuations of colored \(p\)-ary partitions. Monatsh. Math. \textbf{188}, 351--368 (2019). \url{https://doi.org/10.1007/s00605-018-1227-2}
+\bibitem{UZ}
+Ulas, M., \.Zmija, B.: On \(p\)-adic valuations of certain \(m\) colored \(p\)-ary partition functions. Ramanujan J. \textbf{55}, 623--660 (2021). \url{https://doi.org/10.1007/s11139-020-00256-z}
+\bibitem{Zm23}
+\.Zmija, B.: Arithmetic properties of colored \(p\)-ary partitions. Acta Math. Hungar. \textbf{171}, 53--66 (2023). \url{https://doi.org/10.1007/s10474-023-01382-y}
+\end{thebibliography}

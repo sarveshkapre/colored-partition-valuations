@@ -1,0 +1,76 @@
+\section{A block of digits for the binary problem}\label{binary}
+For \(d=0,1\), let \(\Lambda_d\sum a_i x^i=\sum a_{2i+d}x^i\). Then
+\(\Lambda_d\{f(x)g(x^2)\}=(\Lambda_d f)(x)g(x)\).
+Put \(T=2/(1-x)\) and \(H=T-1=(1+x)/(1-x)\).
+By cancelling the products in \eqref{product},
+\(D_{2,m}(x)=H(x)^mD_{2,m}(x^2)\).
+For a polynomial \(p\in\Z[T]\) one low digit therefore takes \(p\) to
+\(\Lambda_d(H^mp)\). The constant coefficient of the remaining tail \(D_{2,m}\) is one. Reading all low digits of the index gives the count by evaluating the resulting polynomial at \(T=2\).
+
+Here are polynomial rules for the calculation. In the quadratic algebra
+\[
+ R=\Z[T,W]/(W^2-2TW+2T)
+\]
+write each element uniquely as \(a+Wb\). On putting \(x=z^2\), the two values of \(W=2/(1-z)\) and \(2/(1+z)\) obey the displayed quadratic; in particular \(2/(1-z)=T(1+z)\). Consequently the even and odd sections of \(a+Wb\) in the variable \(z\) are respectively \(a+Tb\) and \(Tb\). To take a digit at \(m=1023\), form
+\[
+ Z_p=(W-1)^{1023}p(W)=a+Wb.
+\]
+The two sections of \(Wp(W)(W-1)^{1023}\), after division by \(T\), are
+\[
+ A_0p=a+(2T-2)b,\qquad A_1p=a+2Tb.
+\]
+Indeed \(W(a+Wb)=-2Tb+W(a+2Tb)\). Thus on states divisible by \(T\) the factor \(T\) persists and \(A_0,A_1\) are integer-linear maps on the remaining factor.
+
+Read \(0,1,0,0,0,1\), the six low digits of 34, from the initial state 1 using the unnormalized sections. The last digit is odd, so the result is \(Tq\) for a polynomial \(q\). Put \(F=A_1A_1A_0\), with the rightmost map applied first, and write \(E(p)=p(2)\). After \(j\) additional copies of \(0,1,1\) the index is \(n_j\) of Theorem~\ref{main65}. Equivalently \(k_j=6(8^j-1)/7\). We have proved the exact integer identity
+\begin{equation}\label{countorbit}
+ c_{1023}(n_j)=2 E(F^j q).
+\end{equation}
+
+\begin{lemma}\label{seed65}
+Coefficientwise in \(\Z[T]\), \(Fp\equiv E(p)\pmod4\) for every \(p\). Moreover
+\[
+ Fq=q+2^{22}w\quad\textnormal{with } E(w)\textnormal{ odd},\qquad
+ E(q)\equiv1024+2^{23}\pmod{2^{24}} .
+\]
+\end{lemma}
+\begin{proof}
+On \(1,T,T^2,T^3\), the residues of \(F\) modulo four are \(1,2,0,0\).
+For \(T^4r\), the first digit has input containing \(W^4=4T^2(W-1)^2\), so its image is zero modulo four. Integer linearity proves the first assertion on all polynomials. For the seed, the coefficient rows modulo \(2^{24}\) in ascending degree are
+\[
+\begin{array}{c|rr}
+ i&q_i&(Fq)_i\\\hline
+0&6292480&10486784\\
+1,2&11534336&11534336\\
+3&14680064&14680064\\
+4&6291456&6291456\\
+5,6&8388608&8388608\\
+i\ge7&0&0
+\end{array}
+\]
+In particular \(Fq-q\equiv2^{22}\pmod{2^{24}}\) as a polynomial. Division by \(2^{22}\) gives a polynomial congruent to 1 modulo four. Evaluating the first column at 2 gives the claimed residue.
+
+For reproducibility, each of the four small rows and both columns of this table can be obtained by the following finite recurrence, with every coefficient reduced modulo the chosen modulus. To multiply pairs \((a,b),(c,d)\) set \(s=2Tbd\) and return \((ac-s,ad+bc+s)\). Starting at \((1,0)\), square and then multiply by \((-1,1)\) ten times. This gives the pair for exponent \(2^{10}-1\). For a row \(p\), evaluate \(p(W)\) from high degree to low, starting at \((0,0)\); at coefficient \(v\) replace \((a,b)\) by \((v-2Tb,a+2Tb)\). Multiply by the exponent pair and take the indicated section. For the seed retain the second component at the last odd digit. For \(F\) apply the three normalized sections. Trimming zero high coefficients changes no residue. These rules use full polynomial products; the zero tail in the table is part of the calculation.
+\end{proof}
+
+\begin{lemma}\label{double}
+For each \(b\ge22\) there are \(N\ge0,\ L>0\), and \(w\in\Z[T]\) with \(E(w)\) odd such that
+\[
+ F^{N+L}q-F^Nq=2^b w.
+\]
+For all \(j\ge N\), the difference \(E(F^{j+L}q)-E(F^jq)\) is \(2^b\) times an odd integer.
+\end{lemma}
+\begin{proof}
+Take \(N=0,L=1\) in Lemma~\ref{seed65}. If the polynomial identity holds, shift it by \(F\) and by \(F^{L+1}\) and add. The new difference from \(N+1\) to \(N+1+2L\) is
+\[
+ 2^b\{Fw+F^{L+1}w\}.
+\]
+Evaluation is preserved modulo four by \(F\), and \(Fp\) is a constant polynomial modulo four. Thus both summands in braces are the same odd constant \(E(w)\) modulo four. Half their sum is an integer polynomial with odd evaluation. This is the induction step. Applying \(F^{j-N}\) to the initial identity at level \(b\) proves the last assertion, since it preserves the parity of the evaluation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main65}]
+Set \(f_j=E(F^jq)\). All \(f_j\) are \(1024\bmod 2^{22}\): each successive difference is a translate of \(2^{22}w\), and \(f_0\) has the required residue. We prove inductively that \(f_j\equiv1024\bmod 2^b\) occurs arbitrarily far out for every \(b\ge22\). Given a cutoff, take such a \(j\) beyond both it and \(N\) in Lemma~\ref{double}. The two integers \((f_j-1024)/2^b\) and \((f_{j+L}-1024)/2^b\) differ by an odd number. One is even, yielding the induction hypothesis at \(b+1\); the other is odd, yielding \(\vnu(f_i-1024)=b\) at one of the two indices. For \(b=22+t\) the corresponding count by \eqref{countorbit} is
+\[
+ 2048\big(1+2^{12+t}d\big),\qquad d\textnormal{ odd}.
+\]
+The parenthesis is odd, and its difference from one has exact valuation \(12+t\). At \(j=0\), the residue in Lemma~\ref{seed65} gives \(b=23\) exactly, hence \(u_{1023}(34)=13\). Finally \(n_j\) tends to infinity with \(j\).
+\end{proof}

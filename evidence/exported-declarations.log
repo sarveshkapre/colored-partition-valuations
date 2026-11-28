@@ -1,0 +1,27 @@
+Exporter and toolchain: {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}
+Axioms: Classical.choice, Quot.sound, propext
+Found all 24 audited names as theorems with proof values.
+OddPart.from_product
+OddPart.exact_block_values
+OddPart.exact_values_recur
+OddPart.index34
+OddPart.fixed_parameter_unbounded
+OddPart.conjecture65_false
+BaseFour.S_from_Euler_product
+BaseFour.finiteProduct_eq_prod
+BaseFour.S_pos
+BaseFour.four_dvd_iff
+BaseFour.partOne
+BaseFour.automatic
+BaseFour.partThree
+BaseFour.partFour
+BaseFour.partFive
+BaseFour.partSix
+BaseFour.profile
+BaseFour.odd_one
+BaseFour.odd_three_low
+BaseFour.odd_high
+BaseFour.two_mod_eight
+BaseFour.powers_formula
+BaseFour.conjecture_6_6
+Publication.finite_witnesses

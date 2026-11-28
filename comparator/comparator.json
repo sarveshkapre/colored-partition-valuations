@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddPart.from_product",
+    "OddPart.exact_values_recur",
+    "Publication.finite_witnesses",
+    "BaseFour.S_from_Euler_product",
+    "BaseFour.four_dvd_iff",
+    "BaseFour.conjecture_6_6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

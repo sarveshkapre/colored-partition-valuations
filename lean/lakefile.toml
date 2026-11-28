@@ -1,0 +1,11 @@
+name = "ValuationProofs"
+version = "1.0.0"
+defaultTargets = ["Resolutions"]
+
+[[require]]
+name = "mathlib"
+path = "vendor/mathlib"
+
+[[lean_lib]]
+name = "Resolutions"
+roots = ["UlasZmijaConjecture65", "UlasZmijaConjecture66", "AuditAxioms", "ReviewBridge", "PartitionSeries", "BaseFourSeries", "BaseFourDigits", "BaseFourLift", "BaseFourReflect", "OddPartSections", "OddPartReflect", "OddPartCertificates", "OddPartLifting", "OddPartProjection", "BaseFourUnbounded", "BaseFourBoundedChecks", "BaseFourPowers", "BaseFourInverse", "BaseFourClasses", "BaseFourAutomatic", "BaseFourProduct"]
