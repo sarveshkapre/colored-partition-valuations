@@ -1,78 +1,56 @@
-version: "0.4"
+version: "v0.4"
 project:
   name: Odd parts of binary partitions and valuations of four-ary partitions
-  description: >
-    Disproof of the boundedness assertion in Conjecture 6.5 at 1023 colors and
-    proofs of the six positive-color assertions of Conjecture 6.6.
+  description: >-
+    At 1023 colors, every finite odd-part valuation of at least twelve occurs
+    infinitely often for the binary counts of Ulas and Żmija. For the four-ary
+    counts, the base-four valuations are unbounded exactly when the positive
+    color parameter is six modulo eight. We prove the six assertions in
+    Conjecture 6.6, taking a positive index in part (5).
   authors: [Sarvesh Kapre]
   responsible_maintainers: [Sarvesh Kapre]
-  license: MIT for the original Lean and Python code. See RIGHTS.md for the other materials.
-repository:
-  role: substantive-development
+  license: MIT
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11P83, 11B85, 05A17]
 sources:
   - title: "On p-adic valuations of certain m colored p-ary partition functions"
     authors: [Maciej Ulas, Błażej Żmija]
     id: "https://doi.org/10.1007/s11139-020-00256-z"
     type: article
-    location: "Conjectures 6.5 and 6.6, pp. 658–659"
+    location: "Conjectures 6.5 and 6.6, pages 658–659"
     relationship: background
-    note: Source for the partition counts, the conjectures and previously established results.
-  - title: Odd parts of binary partitions and valuations of four-ary partitions
+    note: Source of the generating products, valuation conjectures and previously established results.
+  - title: "Odd parts of binary partitions and valuations of four-ary partitions"
     authors: [Sarvesh Kapre]
-    type: manuscript
-    id: manuscript/main.pdf
+    id: "https://sarveshkapre.com/papers/colored-partition-valuations/colored-partition-valuations-v1.0.1.pdf"
+    type: preprint
     relationship: formalizes
-    location: The fixed-color binary theorem and the positive-color base-four theorem.
-classification:
-  arxiv: [math.NT, math.CO]
-  msc2020: [11P83, 11B85, 05A17]
+    location: The fixed-parameter binary theorem and the positive-parameter base-four theorem.
 automation:
   methods:
     - method: agent
-      framework: OpenAI ChatGPT and OpenAI Codex
-      tool_setup: >
-        Human-directed investigation using exact integer calculations, Lean 4.36.0
-        and the pinned Mathlib development. See RESEARCH_PROCESS.md.
-      prompting_notes: >
-        The author asked for proofs covering the full infinite induction in
-        base four and unboundedness at the single fixed color parameter 1023.
-      cost:
-        wall_time: Total active inference time unavailable.
-        spend_usd: No project-level amount or defensible estimate is available.
-  notes: Research milestones, timed arithmetic checks and independent kernel replay appear in RESEARCH_PROCESS.md.
+      framework: OpenAI Codex and ChatGPT
+      tool_setup: Human-directed mathematical discovery, formalization in Lean 4.36.0, and computational checking.
+      prompting_notes: The author requested full proofs of the infinite induction and unboundedness at one fixed parameter.
+  notes: The author selected the questions, directed verification and approved the public manuscript. Project-specific billing and inference duration were not recorded.
 status:
-  scope: >
-    Formal proofs cover the Euler-product interpretations, the finite-valued
-    witnesses at 1023 and the six base-four assertions for positive color parameters,
-    with positive index for part (5). The prime-power, signed and varying-parameter
-    extensions and binary-automaticity consequence for Problem 6.7 have written proofs.
+  scope: >-
+    Two coefficient bridges, the recurrent binary valuations, a finite-witness
+    statement in the published convention, the definition of base-four valuation
+    by divisibility, and the six base-four assertions are compared.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
-  main_results:
-    - declaration: Publication.finite_witnesses
-      file: lean/ReviewBridge.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/comparator.json
-    - declaration: OddPart.exact_values_recur
-      file: lean/UlasZmijaConjecture65.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/comparator.json
-    - declaration: BaseFour.conjecture_6_6
-      file: lean/UlasZmijaConjecture66.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator/comparator.json
 fidelity:
-  divergences: >
-    The binary bridge uses an extended valuation at zero. The base-four theorem
-    uses a positive color count and a positive index in part (5). The two recurrence
-    sequences use the source's shifted indices. See audit/statement-and-proof-audit.md.
+  divergences: >-
+    A zero odd-part difference has infinite valuation in the source. The
+    extended-valued binary theorem gives genuine finite witnesses. In base
+    four the color parameter is positive and the valuation formula in (5)
+    requires positive index. The recurrence sequences use the shifted
+    indices of the printed conjecture. The further prime-power, signed and
+    varying-parameter results and the binary-automaticity consequence for
+    Problem 6.7 are written results outside the compared theorems.
 review:
   status: self-assessed
-  notes: >
-    The source crosswalk was prepared with AI assistance. Lean checked the proofs,
-    Nanoda replayed the 24-target proof closure, and Lake Comparator checked six
-    statement targets. Independent human peer review has not been obtained.
+  notes: The release includes source comparisons, arithmetic checks and local kernel replay. The preprint has not undergone independent human peer review.

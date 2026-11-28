@@ -1,4 +1,0 @@
-# Keep SHA-256 manifests valid on checkouts with automatic line endings.
-* -text
-*.pdf binary
-*.gz binary

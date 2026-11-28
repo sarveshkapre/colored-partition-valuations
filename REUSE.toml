@@ -1,7 +1,0 @@
-version = 1
-
-[[annotations]]
-path = ["lean/*.lean", "tools/*.py", "checks/*.py", "comparator/*.lean", "comparator/*.py"]
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Sarvesh Kapre"
-SPDX-License-Identifier = "MIT"
