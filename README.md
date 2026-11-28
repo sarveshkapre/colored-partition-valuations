@@ -2,9 +2,9 @@
 
 **Sarvesh Kapre · Independent Researcher · November 2026**
 
-Preprint and reproducibility supplement. [Author website](https://sarveshkapre.com) · [ORCID](https://orcid.org/0009-0002-9326-9895)
+Preprint, version 1.0.1. [Paper and previous editions](https://sarveshkapre.com/papers/colored-partition-valuations/) · [Read PDF](https://sarveshkapre.com/papers/colored-partition-valuations/colored-partition-valuations.pdf) · [Technical article](https://sarveshkapre.com/blogs/colored-partition-valuations/) · [BibTeX](CITATION.bib)
 
-Read the [paper](manuscript/main.pdf), the [original conjectures in facsimile](audit/published-statements.pdf), and the [theorem-by-theorem audit](audit/statement-and-proof-audit.md). The questions originate in Ulas and Żmija, *The Ramanujan Journal* **55** (2021), 623–660, pp. 658–659. [Published article](https://doi.org/10.1007/s11139-020-00256-z)
+The supplement includes an [offline copy of the paper](manuscript/main.pdf), the [original conjectures in facsimile](audit/published-statements.pdf), and the [theorem-by-theorem audit](audit/statement-and-proof-audit.md). The questions originate in Ulas and Żmija, *The Ramanujan Journal* **55** (2021), 623–660, pp. 658–659. [Published article](https://doi.org/10.1007/s11139-020-00256-z)
 
 | Question | Result | Verification |
 |---|---|---|
@@ -64,7 +64,9 @@ python3 -B tools/build_paper.py --output rebuilt.pdf
 - [Finite certificates](checks/certificates.json) include the literal Euler-product counts, polynomial rows and exceptional base-four witnesses. [Regeneration code](checks/certificates.py) compares every stored field.
 - [Dependency manifest](dependencies/upstream-lock.json), [proof sources](lean/modules.txt), [BibTeX citation](CITATION.bib), [software and manuscript rights](RIGHTS.md), and [machine-readable citation](CITATION.cff).
 
-**Suggested citation.** Sarvesh Kapre (2026). *Odd parts of binary partitions and valuations of four-ary partitions*. Preprint and reproducibility supplement, version 1.0.1.
+**Suggested citation.** Sarvesh Kapre (2026). *Odd parts of binary partitions and valuations of four-ary partitions*. Preprint, version 1.0.1. [Author website](https://sarveshkapre.com) · [ORCID](https://orcid.org/0009-0002-9326-9895)
+
+The [first release (v1.0)](https://github.com/sarveshkapre/colored-partition-valuations/releases/tag/v1.0) contains the manuscript and proof supplement. The [revised release (v1.0.1)](https://github.com/sarveshkapre/colored-partition-valuations/releases/tag/v1.0.1) consolidates the manuscript declarations.
 
 Sarvesh Kapre is employed by OpenAI and conducted this research in a personal capacity. OpenAI ChatGPT and OpenAI Codex contributed substantially to mathematical discovery, proof development, Lean formalization, computations, literature review and manuscript preparation. The published questions and their previously established cases are credited to Ulas and Żmija. The scope of the literature comparison is documented in the audit.
 

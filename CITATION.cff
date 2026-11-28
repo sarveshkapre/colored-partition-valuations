@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0002-9326-9895"
     website: "https://sarveshkapre.com"
 repository-code: "https://github.com/sarveshkapre/colored-partition-valuations"
+url: "https://sarveshkapre.com/papers/colored-partition-valuations/"
 preferred-citation:
   type: unpublished
   title: "Odd parts of binary partitions and valuations of four-ary partitions"
@@ -18,3 +19,4 @@ preferred-citation:
       given-names: Sarvesh
       orcid: "https://orcid.org/0009-0002-9326-9895"
   year: 2026
+  url: "https://sarveshkapre.com/papers/colored-partition-valuations/"
