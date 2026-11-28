@@ -1,6 +1,6 @@
 # Verification record
 
-The formal files, certificate and proof logs are byte-identical to the archive used for the recorded cold build. The named preprint was typeset separately. All checks listed here ran locally.
+The formal files, certificate and proof logs are byte-identical to the archive used for the recorded cold build. The named preprint was typeset separately. The table records the local checks.
 
 | Check | Inputs and outcome |
 |---|---|
@@ -16,6 +16,10 @@ The formal files, certificate and proof logs are byte-identical to the archive u
 | [Typesetting](typesetting.log) | Three pdfLaTeX passes from a clean directory, with shell escape disabled. The final cross-references resolve and the reference toolchain reproduces the shipped PDF byte-for-byte. Pages and the original-statement facsimile were rendered for visual review. |
 
 The Lean build log retains 61 compiler/linter warnings, including old theorem names, module-system style, and unused or redundant tactics. None is an admitted theorem. The axiom reports and external proof-term checks cover the resulting mathematical objects. The log is complete, including warnings and native command status as recorded by Lake.
+
+## Hosted verification
+
+On 28 November 2026, Palomar’s full mechanical preflight passed for six theorem statements on a standard GitHub-hosted runner. Comparator checked the statements against a challenge that imports Mathlib. The independent con-ron kernel accepted 18,839 declarations in verified mode. The mechanical report lists no errors or warnings. Its SHA-256 is `64cc1ab1507816c802c3359aa7639321a4539142d499ca5607fbd5a97f534951`. [Proof snapshot](https://github.com/sarveshkapre/colored-partition-valuations/tree/9816efc09456c1509a23c3d6b5f33614a143c949) · [Workflow and report](https://github.com/sarveshkapre/colored-partition-valuations/actions/runs/46131666077)
 
 ## Reproduction details
 
