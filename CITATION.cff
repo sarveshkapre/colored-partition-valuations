@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the paper and proof supplement using the author and title below."
 type: software
 title: "Odd parts of binary partitions and valuations of four-ary partitions"
-version: "1.0"
+version: "1.0.1"
 authors:
   - family-names: Kapre
     given-names: Sarvesh

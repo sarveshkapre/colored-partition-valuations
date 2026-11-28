@@ -3,5 +3,5 @@ The five TeX sources were packaged at the top level of a source tarball and
 extracted into an empty directory. Three pdfLaTeX passes completed with shell
 escape disabled and no network access. References resolved. No overfull boxes,
 missing glyph warnings or LaTeX warnings were found in the final pass.
-Rebuilt PDF SHA-256: fd53c017dc3d61b33b1d5767c55de8a3815336486654ca5589973b448b389681
+Rebuilt PDF SHA-256: c277db1eb450464272f667e80e7d1a85cf75afb6fd65ef921708f72d24cc5b2a
 Matches packaged PDF: True

@@ -21,17 +21,14 @@ For binary odd parts the formal proof uses Lemmas~\ref{seed65} and~\ref{double}.
 Theorem~\ref{vary}, the signed-parameter extension, and Theorem~\ref{primepower} beyond the base-four specializations are written proofs. The binary automaton interpretation of the base-four classification in Problem~6.7 is a written corollary of the formal valuation table. The computational supplement provides the complete Lean sources, proof replay commands, pinned dependencies, declaration-level axiom reports, and independent integer calculations. One such calculation forms the finite Euler products, giving \(u_{1023}(34)=13\) and \(u_{1023}(418)=12\). Another uses digit sections and independently compares \(8192\) small base-four coefficients to direct counts. Numerical tests of the written extensions are recorded separately.
 
 \section*{Statements and Declarations}
-\paragraph{AI methodology and author contributions.}
-Sarvesh Kapre directed the investigation and set its verification objectives. OpenAI ChatGPT and OpenAI Codex contributed substantially to mathematical discovery, the construction of counterexamples, proof development, Lean formalization, computational checks, and the preparation of the manuscript. They also assisted with the literature search and the comparison with the published conjectures. Lean checked the two principal results, including their inductions. Nanoda, a separate kernel implementation, replayed the exported terms. The research record in the supplement (\texttt{RESEARCH\_PROCESS.md}) gives the prompts that shaped the proofs, the finite checks that preceded the inductions, and the available timing data. It follows the reporting recommendations of AGMAI~\cite{AGMAI}.
+\paragraph{Contributions and computational support.}
+Sarvesh Kapre directed the research. OpenAI ChatGPT and OpenAI Codex contributed substantially to the discoveries, proofs, Lean formalization, calculations and writing. The formal checks and integer computations ran locally. Lean checked the two main results, and Nanoda independently replayed the proof terms.
 
 \paragraph{Competing interests.}
-Sarvesh Kapre is employed by OpenAI, which provides ChatGPT and Codex. He conducted this research in a personal capacity.
-
-\paragraph{Computational support.}
-OpenAI Codex and ChatGPT were used for the AI-assisted work. The formal proofs and integer calculations were checked on local computing resources. The available records do not itemize inference usage or cost for this project.
+Sarvesh Kapre is employed by OpenAI and conducted this research in a personal capacity.
 
 \paragraph{Data and code availability.}
-The accompanying supplement contains the Lean sources, pinned dependencies, exported proof terms, independent integer checks and their certificates. All numerical data are derived from \eqref{product}. The source and verification records are available at \url{https://github.com/sarveshkapre/colored-partition-valuations}.
+The supplement includes the Lean sources, certificates and verification logs. Its research record documents the methodology following AGMAI~\cite{AGMAI}. \url{https://github.com/sarveshkapre/colored-partition-valuations}
 
 \begin{thebibliography}{99}
 \bibitem{AGMAI}

@@ -64,7 +64,7 @@ python3 -B tools/build_paper.py --output rebuilt.pdf
 - [Finite certificates](checks/certificates.json) include the literal Euler-product counts, polynomial rows and exceptional base-four witnesses. [Regeneration code](checks/certificates.py) compares every stored field.
 - [Dependency manifest](dependencies/upstream-lock.json), [proof sources](lean/modules.txt), [BibTeX citation](CITATION.bib), [software and manuscript rights](RIGHTS.md), and [machine-readable citation](CITATION.cff).
 
-**Suggested citation.** Sarvesh Kapre (2026). *Odd parts of binary partitions and valuations of four-ary partitions*. Preprint and reproducibility supplement, version 1.0.
+**Suggested citation.** Sarvesh Kapre (2026). *Odd parts of binary partitions and valuations of four-ary partitions*. Preprint and reproducibility supplement, version 1.0.1.
 
 Sarvesh Kapre is employed by OpenAI and conducted this research in a personal capacity. OpenAI ChatGPT and OpenAI Codex contributed substantially to mathematical discovery, proof development, Lean formalization, computations, literature review and manuscript preparation. The published questions and their previously established cases are credited to Ulas and Żmija. The scope of the literature comparison is documented in the audit.
 
